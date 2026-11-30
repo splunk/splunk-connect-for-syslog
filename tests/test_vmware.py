@@ -376,6 +376,40 @@ def test_linux_vmware_bsd_tmd(
 
 
 @pytest.mark.addons("vmware")
+def test_linux_vmware_tmd_preserves_fragments_across_group_limit(
+    setup_splunk, setup_sc4s
+):
+    host = f"testvmw-tmd-{shortuuid.ShortUUID().random(length=10).lower()}"
+    timestamp = (
+        datetime.datetime.now(datetime.timezone.utc)
+        .isoformat(timespec="milliseconds")
+        .replace("+00:00", "Z")
+    )
+    marker = "SC4S-TMD-PART"
+    fragments = [f"{marker}-{part:02d};" for part in range(1, 34)]
+    fragments[0] = '1644579494.94,g1,16,472131,g2,2,{"payload":"' + fragments[0]
+    fragments[-1] += r'"}\q'
+    message = "".join(
+        f"<144>1 {timestamp} {host} cmmdsTimeMachineDump 123 - - {fragment}.\n"
+        for fragment in fragments
+    )
+    sendsingle(message, setup_sc4s[0], setup_sc4s[1][514])
+
+    first_chunk = ",".join(f"{part:02d}" for part in range(1, 33))
+    search = (
+        f'search index=infraops host={host} sourcetype="vmware:esxlog:cmmdstimemachinedump" '
+        f'| rex field=_raw max_match=0 "{marker}-(?<part>[0-9]+);" '
+        '| eval parts=mvjoin(part, ",") '
+        f'| stats count as events count(eval(parts="{first_chunk}")) as first_chunks '
+        'count(eval(parts="33")) as final_chunks '
+        "| where events=2 AND first_chunks=1 AND final_chunks=1"
+    )
+    result_count, _ = splunk_single(setup_splunk, search)
+
+    assert result_count == 1
+
+
+@pytest.mark.addons("vmware")
 def test_linux_vmware_grouping_bounded_and_complete(setup_splunk, setup_sc4s):
     host = f"testvmw-group-{shortuuid.ShortUUID().random(length=10).lower()}"
     timestamp = datetime.datetime.now(datetime.timezone.utc).isoformat(
