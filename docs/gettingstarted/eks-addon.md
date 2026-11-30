@@ -37,11 +37,6 @@ To deploy SC4S on EKS yourself instead, see [EKS](eks.md).
     kubectl -n sc4s create secret generic sc4s-hec --from-literal=hec_token=<your-HEC-token>
     ```
 
-    !!! warning "No trailing newline"
-        Use `--from-literal`. If you use `--from-file`, make sure the file doesn't end with a newline, for example
-        by writing it with `printf '%s' "$TOKEN" > token.txt`. A trailing newline ends up in the HEC
-        `Authorization` header, and Splunk rejects the events.
-
 2. Subscribe to the add-on. In the EKS console, open your cluster, then **Add-ons** > **Get more add-ons**. Under
    **AWS Marketplace add-ons**, select **Splunk Connect for Syslog** and follow the subscription link, then accept
    the terms. The subscription can take a few minutes to become active.
