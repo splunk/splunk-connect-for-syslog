@@ -54,9 +54,11 @@ RUN apk add -U --upgrade --no-cache \
 
 # Upgrade system packages to address CVEs
 RUN apk add --no-cache --upgrade \
+    'busybox>=1.37.0-r32' \
     'curl>=8.23.0-r0' \
     'expat>=2.10.0-r0' \
-    'openssl>=3.5.9-r1'
+    'openssl>=3.5.10-r0' \
+    'ssl_client>=1.37.0-r32'
 
 EXPOSE 514
 EXPOSE 601/tcp
