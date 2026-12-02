@@ -55,7 +55,8 @@ SC4S will normalize the structure of vmware events from multiple incorrectly for
 | SC4S_LISTEN_VMWARE_VSPHERE_TCP_PORT      | empty string      | Enable a TCP port for this specific vendor product using a comma-separated list of port numbers |
 | SC4S_LISTEN_VMWARE_VSPHERE_UDP_PORT      | empty string      | Enable a UDP port for this specific vendor product using a comma-separated list of port numbers |
 | SC4S_LISTEN_VMWARE_VSPHERE_TLS_PORT      | empty string      | Enable a TLS port for this specific vendor product using a comma-separated list of port numbers |
-| SC4S_SOURCE_VMWARE_VSPHERE_GROUPMSG      | empty string      | Set to `yes` to combine known split events. A group closes after a parser-specific grouping timeout, a recognized terminator, or 32 parts. Longer events are emitted in multiple parts. |
+| SC4S_SOURCE_VMWARE_VSPHERE_GROUPMSG      | empty string      | Set to `yes` to combine known split events. A group closes after a parser-specific grouping timeout, a recognized terminator, or the configured part limit. |
+| SC4S_SOURCE_VMWARE_VSPHERE_GROUPMSG_MAX_LINES | 32 | Maximum number of incoming lines in each group when message grouping is enabled. Longer events are emitted in multiple groups. Use an integer from 1 to 2147483647. Unset or invalid values use 32. |
 
 ### Verification
 
