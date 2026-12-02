@@ -16,12 +16,11 @@
 #work.  If not, see <http://creativecommons.org/publicdomain/zero/1.0/>.
 
 
-ARG SYSLOGNG_VERSION=4.29.0@sha256:40a965250acf4bd45a3ff2b2621a1751ee832e47f359e871508f1cefd0b227a3
+ARG SYSLOGNG_VERSION=4.30.0@sha256:6cb54aaefb3b7f5d0066b045334a1ea83f05f616ec7a8a2b3a734e5d8036327a
 FROM ghcr.io/axoflow/axosyslog:${SYSLOGNG_VERSION}
 
 RUN apk add -U --upgrade --no-cache \
     bash \
-    binutils \
     build-base \
     ca-certificates \
     cargo \
@@ -55,22 +54,11 @@ RUN apk add -U --upgrade --no-cache \
 
 # Upgrade system packages to address CVEs
 RUN apk add --no-cache --upgrade \
-    'brotli-libs>=1.2.1-r0' \
+    'busybox>=1.37.0-r32' \
     'curl>=8.23.0-r0' \
     'expat>=2.10.0-r0' \
-    'libbson>=1.30.14-r0' \
-    'libcurl>=8.23.0-r0' \
-    'libexpat>=2.10.0-r0' \
-    'libpq>=18.7-r0' \
-    'libssl3>=3.5.9-r1' \
-    'libcrypto3>=3.5.9-r1' \
-    'mongo-c-driver>=1.30.14-r0' \
-    'musl>=1.2.6-r3' \
-    'musl-dbg>=1.2.6-r3' \
-    'musl-utils>=1.2.6-r3' \
-    'openssl>=3.5.9-r1' \
-    'python3>=3.14.10-r0' \
-    'zlib>=1.4-r0'
+    'openssl>=3.5.10-r0' \
+    'ssl_client>=1.37.0-r32'
 
 EXPOSE 514
 EXPOSE 601/tcp
