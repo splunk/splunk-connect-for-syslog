@@ -410,6 +410,41 @@ def test_linux_vmware_tmd_preserves_fragments_across_group_limit(
 
 
 @pytest.mark.addons("vmware")
+def test_vmware_vsan_trace_groups_only_split_records(setup_splunk, setup_sc4s):
+    host = f"testvmw-vsan-{shortuuid.ShortUUID().random(length=10).lower()}"
+    now = datetime.datetime.now(datetime.timezone.utc)
+    timestamp = now.isoformat(timespec="milliseconds").replace("+00:00", "Z")
+    trace_timestamp = now.strftime("%Y-%m-%dT%H:%M:%S.%f")
+    header = f"<30>{timestamp} {host} vsantraceUrgent[2223980]: "
+    counters = "{'numIO': 0, 'queueBytes': 0}"
+    traces = (
+        ("RESYNC", counters),
+        ("SEGCLEAN", counters),
+        ("DEDUP", counters),
+        ("SPLIT", "{'sample':"),
+    )
+    message = "".join(
+        f"{header}{trace_timestamp} [{sequence}] [cpu121] [{queue}] "
+        f"DOMTraceCompSchedQueueStats:17486: {payload}\n"
+        for sequence, (queue, payload) in enumerate(traces, start=38718510)
+    )
+    message += header + "'SC4S-SPLIT-TAIL'}\n"
+    sendsingle(message, setup_sc4s[0], setup_sc4s[1][514])
+
+    search = (
+        f'search index=infraops host={host} sourcetype="vmware:esxlog:vsantraceurgent" '
+        r'| rex field=_raw max_match=0 "\[(?<queue>RESYNC|SEGCLEAN|DEDUP|SPLIT)\]" '
+        "| stats count as events count(eval(mvcount(queue)=1)) as single_queue_events "
+        'dc(queue) as distinct_queues count(eval(queue="SPLIT" AND '
+        'match(_raw, "SC4S-SPLIT-TAIL"))) as complete_splits '
+        "| where events=4 AND single_queue_events=4 AND distinct_queues=4 AND complete_splits=1"
+    )
+    result_count, _ = splunk_single(setup_splunk, search)
+
+    assert result_count == 1
+
+
+@pytest.mark.addons("vmware")
 def test_linux_vmware_grouping_bounded_and_complete(setup_splunk, setup_sc4s):
     host = f"testvmw-group-{shortuuid.ShortUUID().random(length=10).lower()}"
     timestamp = datetime.datetime.now(datetime.timezone.utc).isoformat(
