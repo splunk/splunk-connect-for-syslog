@@ -6,6 +6,7 @@ for various SC4S features (eBPF, parallelize, etc.) based on environment variabl
 """
 
 import os
+from pathlib import Path
 import subprocess
 import sys
 
@@ -405,3 +406,29 @@ def test_disk_buffer_custom_directory():
     assert result.returncode == 0, f"Failed to generate config: {result.stderr}"
     assert 'dir("/var/syslog-ng/buffer")' in result.stdout, \
         f"Custom buffer directory not found. Got:\n{result.stdout}"
+
+
+@pytest.mark.features("vmware_grouping")
+@pytest.mark.parametrize("configured_limit, expected_limit", [(None, 32), ("5", 5)])
+def test_vmware_grouping_max_lines_config_generation(configured_limit, expected_limit):
+    plugin_path = (
+        Path(__file__).resolve().parents[2]
+        / "package/shared/conf.d/sc4slib/global_options/plugin.py"
+    )
+    env = os.environ.copy()
+    setting = "SC4S_SOURCE_VMWARE_VSPHERE_GROUPMSG_MAX_LINES"
+    if configured_limit is None:
+        env.pop(setting, None)
+    else:
+        env[setting] = configured_limit
+
+    result = subprocess.run(
+        [sys.executable, str(plugin_path)],
+        capture_output=True,
+        text=True,
+        env=env,
+    )
+
+    assert result.returncode == 0, result.stderr
+    expected_definition = f'@define vmware-vsphere-groupmsg-max-lines "{expected_limit}"'
+    assert expected_definition in result.stdout.splitlines()
