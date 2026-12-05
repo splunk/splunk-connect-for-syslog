@@ -193,7 +193,7 @@ jobs:
     # runs all of the steps inside the specified container rather than on the VM host.
     # Because of this the network configuration changes from host based network to a container network.
     container:
-      image: python:3.14-bookworm
+      image: python:3.15-bookworm@sha256:21e1f4002b177286eb3a6d849a5c6f8d9040a865ce7ed3c8ea64eb799a86817d
 
     services:
       splunk:
@@ -276,7 +276,7 @@ jobs:
     # runs all of the steps inside the specified container rather than on the VM host.
     # Because of this the network configuration changes from host based network to a container network.
     container:
-      image: python:3.14-bookworm
+      image: python:3.15-bookworm@sha256:21e1f4002b177286eb3a6d849a5c6f8d9040a865ce7ed3c8ea64eb799a86817d
     services:
       splunk:
         image: splunk/splunk:${{ fromJson(needs.meta.outputs.matrix_supportedSplunk)[0].version }}
@@ -335,7 +335,7 @@ jobs:
     # runs all of the steps inside the specified container rather than on the VM host.
     # Because of this the network configuration changes from host based network to a container network.
     container:
-      image: python:3.14-bookworm
+      image: python:3.15-bookworm@sha256:21e1f4002b177286eb3a6d849a5c6f8d9040a865ce7ed3c8ea64eb799a86817d
     services:
       splunk:
         image: splunk/splunk:${{ fromJson(needs.meta.outputs.matrix_supportedSplunk)[0].version }}
@@ -393,7 +393,7 @@ jobs:
       - meta
       - build_action
     container:
-      image: python:3.14-bookworm
+      image: python:3.15-bookworm@sha256:21e1f4002b177286eb3a6d849a5c6f8d9040a865ce7ed3c8ea64eb799a86817d
     services:
       sc4s:
         image: ${{ needs.meta.outputs.container_base }}
@@ -425,7 +425,7 @@ jobs:
       - meta
       - build_action
     container:
-      image: python:3.14-bookworm
+      image: python:3.15-bookworm@sha256:21e1f4002b177286eb3a6d849a5c6f8d9040a865ce7ed3c8ea64eb799a86817d
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
