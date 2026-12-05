@@ -146,7 +146,7 @@ jobs:
     needs:
       - meta
     container:
-      image: python:3.14-bookworm
+      image: python:3.15-bookworm@sha256:21e1f4002b177286eb3a6d849a5c6f8d9040a865ce7ed3c8ea64eb799a86817d
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
