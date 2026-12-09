@@ -157,7 +157,7 @@ fi
 
 # Generate main config file for syslog engine from jinja2 template
 if [[ -f $SC4S_ETC/syslog-ng.conf.jinja ]]; then
-  python3 -m config_generator --config=$SC4S_ETC/config.yaml > $SC4S_ETC/syslog-ng.conf
+  python3 -m config_generator > "$SC4S_ETC/syslog-ng.conf"
 fi
 
 # Adds examples of different parsers to sc4s local dirctory
