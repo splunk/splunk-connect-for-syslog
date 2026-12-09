@@ -5,6 +5,8 @@ from pathlib import Path
 import re
 import sys
 
+from constants import ENV_FILE
+
 # Protect Bash internals and the entrypoint's loader/supervisor variables.
 _RESERVED = {
     "BASHOPTS",
@@ -57,7 +59,6 @@ def read_env_file(path: Path, *, skip_invalid=False) -> dict[str, str | None]:
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("path", type=Path)
     parser.add_argument("--keys", action="store_true")
     parser.add_argument(
         "--skip-invalid",
@@ -66,7 +67,7 @@ def main():
     )
     args = parser.parse_args()
     try:
-        assignments = read_env_file(args.path, skip_invalid=args.skip_invalid)
+        assignments = read_env_file(ENV_FILE, skip_invalid=args.skip_invalid)
     except (OSError, ValueError) as error:
         print(
             (
