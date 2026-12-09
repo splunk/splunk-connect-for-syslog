@@ -40,7 +40,7 @@ def read_env_file(path: Path, *, skip_invalid=False) -> dict[str, str | None]:
             continue
         key, separator, value = line.partition("=")
         safe_name = (
-            re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", key)
+            re.fullmatch(r"[A-Za-z_]\w*", key, flags=re.ASCII)
             and not key.startswith(("_sc4s_env_", "BASH_"))
             and key not in _RESERVED
         )
