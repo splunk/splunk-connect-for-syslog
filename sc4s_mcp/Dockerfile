@@ -17,8 +17,8 @@ ARG VERSION
 # Runtime package installation is unnecessary; pip bundles vulnerable libraries.
 RUN apk add --no-cache --upgrade \
     bash \
-    ca-certificates \
     'busybox>=1.37.0-r32' \
+    ca-certificates \
     'libcrypto3>=3.5.10-r0' \
     'libssl3>=3.5.10-r0' \
     'ssl_client>=1.37.0-r32' \
