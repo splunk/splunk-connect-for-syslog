@@ -24,6 +24,7 @@ RUN apk add -U --upgrade --no-cache \
     build-base \
     ca-certificates \
     cargo \
+    curl \
     expat \
     gdb \
     grep \
@@ -50,14 +51,7 @@ RUN apk add -U --upgrade --no-cache \
     && useradd -M -g 1024 -u 1024 syslog \
     && usermod -L syslog \
     && touch /var/log/syslog-ng.out /var/log/syslog-ng.err \
-    && chmod 755 /var/log/syslog-ng.* \
-    # Upgrade system packages to address CVEs
-    && apk add --no-cache --upgrade \
-    'busybox>=1.37.0-r32' \
-    'curl>=8.23.0-r0' \
-    'expat>=2.10.0-r0' \
-    'openssl>=3.5.10-r0' \
-    'ssl_client>=1.37.0-r32'
+    && chmod 755 /var/log/syslog-ng.*
 
 EXPOSE 514
 EXPOSE 601/tcp
@@ -69,21 +63,10 @@ COPY pyproject.toml /
 COPY poetry.lock /
 
 RUN python3 -m venv /var/lib/python-venv \
-    && /var/lib/python-venv/bin/pip3 install --upgrade "pip>=26.1" \
     && poetry export --format requirements.txt | /var/lib/python-venv/bin/pip3 --no-cache-dir install -r /dev/stdin \
     && rm -rf /var/lib/python-venv/lib/python3.*/site-packages/setuptools/_vendor/*.dist-info || true \
     && rm -rf /var/lib/syslog-ng-venv/lib/python3.*/site-packages/setuptools/_vendor/*.dist-info || true \
     && apk del build-base python3-dev libffi-dev cargo poetry py3-pip py3-poetry-plugin-export py3-virtualenv \
-    # Patch axosyslog Python dependencies for vulnerabilities
-    && /var/lib/syslog-ng-venv/bin/pip install --no-cache-dir --upgrade "urllib3>=2.7.0" \
-    && /var/lib/syslog-ng-venv/bin/pip install --no-cache-dir --upgrade "idna>=3.15" \
-    && /var/lib/syslog-ng-venv/bin/pip install --no-cache-dir --upgrade "cryptography>=48.0.1" \
-    && /var/lib/syslog-ng-venv/bin/pip install --no-cache-dir --upgrade "tornado>=6.5.6" \
-    && /var/lib/syslog-ng-venv/bin/pip install --no-cache-dir --upgrade "pyasn1>=0.6.4" \
-    && /var/lib/syslog-ng-venv/bin/pip install --no-cache-dir --upgrade "setuptools>=83.0.0" \
-    && /var/lib/syslog-ng-venv/bin/pip install --no-cache-dir --upgrade "msgpack>=1.2.1" \
-    && /var/lib/syslog-ng-venv/bin/pip install --no-cache-dir --upgrade "certifi>=2026.10.19" \
-    && /var/lib/syslog-ng-venv/bin/pip install --no-cache-dir --upgrade "oauthlib>=4.0.1" \
     && /var/lib/syslog-ng-venv/bin/pip uninstall -y pip \
     && /var/lib/python-venv/bin/pip uninstall -y pip
 
