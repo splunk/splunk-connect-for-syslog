@@ -530,40 +530,40 @@ standard-no-fastapi-cloud-cli = ["email-validator (>=2.0.0)", "fastapi-cli[stand
 
 [[package]]
 name = "fastmcp"
-version = "4.2.7"
+version = "4.2.8"
 description = "The fast, Pythonic way to build MCP servers and clients."
 optional = false
 python-versions = ">=3.11"
 groups = ["main"]
 files = [
-    {file = "fastmcp-4.2.7-py3-none-any.whl", hash = "sha256:551864d5ab78301a4d1c06260a1547c7d3460445af69f9ed0e881d8baad30aad"},
-    {file = "fastmcp-4.2.7.tar.gz", hash = "sha256:df6757b7612dde81fe06f0744931f3b5f5b06e6e1fe9f3ce0aabeee2ec2ca562"},
+    {file = "fastmcp-4.2.8-py3-none-any.whl", hash = "sha256:bd156e02f373510cf77bd7c9e2b85db58b5dd762a4ed0a3433e2d02781eef2b8"},
+    {file = "fastmcp-4.2.8.tar.gz", hash = "sha256:57a1081526636d97e67a66559b5627ec99297b8564db679fff932e33ee043f41"},
 ]
 
 [package.dependencies]
-fastmcp-slim = {version = "4.2.7", extras = ["client", "server"]}
+fastmcp-slim = {version = "4.2.8", extras = ["client", "server"]}
 
 [package.extras]
-anthropic = ["fastmcp-slim[anthropic] (==4.2.7)"]
-apps = ["fastmcp-slim[apps] (==4.2.7)"]
-azure = ["fastmcp-slim[azure] (==4.2.7)"]
-code-mode = ["fastmcp-slim[code-mode] (==4.2.7)"]
-events = ["fastmcp-events (==4.2.7)"]
-gemini = ["fastmcp-slim[gemini] (==4.2.7)"]
-jev = ["fastmcp-slim[jev] (==4.2.7)"]
-openai = ["fastmcp-slim[openai] (==4.2.7)"]
-tasks = ["fastmcp-tasks (==4.2.7)"]
+anthropic = ["fastmcp-slim[anthropic] (==4.2.8)"]
+apps = ["fastmcp-slim[apps] (==4.2.8)"]
+azure = ["fastmcp-slim[azure] (==4.2.8)"]
+code-mode = ["fastmcp-slim[code-mode] (==4.2.8)"]
+events = ["fastmcp-events (==4.2.8)"]
+gemini = ["fastmcp-slim[gemini] (==4.2.8)"]
+jev = ["fastmcp-slim[jev] (==4.2.8)"]
+openai = ["fastmcp-slim[openai] (==4.2.8)"]
+tasks = ["fastmcp-tasks (==4.2.8)"]
 
 [[package]]
 name = "fastmcp-slim"
-version = "4.2.7"
+version = "4.2.8"
 description = "The dependency-slim FastMCP package."
 optional = false
 python-versions = ">=3.11"
 groups = ["main"]
 files = [
-    {file = "fastmcp_slim-4.2.7-py3-none-any.whl", hash = "sha256:0b9268d1c30834f19eca4551d01a1ab84589fe8d128232d6c052dcf33a948737"},
-    {file = "fastmcp_slim-4.2.7.tar.gz", hash = "sha256:4aedcf70593df8d8a19deadb2694d249e99fc8349c26ab0d90c9ef80518eab9c"},
+    {file = "fastmcp_slim-4.2.8-py3-none-any.whl", hash = "sha256:632d10e3c5e9436c9deff8704559e4e695a73f50b8d1b054db56e5de8dd27040"},
+    {file = "fastmcp_slim-4.2.8.tar.gz", hash = "sha256:11aa95ba7be67d9b1e4d3b455e63098405bed897a632133a46aff51399e3b8e6"},
 ]
 
 [package.dependencies]

@@ -16,7 +16,7 @@
 #work.  If not, see <http://creativecommons.org/publicdomain/zero/1.0/>.
 
 
-ARG SYSLOGNG_VERSION=4.30.0@sha256:6cb54aaefb3b7f5d0066b045334a1ea83f05f616ec7a8a2b3a734e5d8036327a
+ARG SYSLOGNG_VERSION=4.31.0@sha256:950c746f66aca975a71f72873f9e2ab148a5090644c48733782ad01932bdc718
 FROM ghcr.io/axoflow/axosyslog:${SYSLOGNG_VERSION}
 
 RUN apk add -U --upgrade --no-cache \
