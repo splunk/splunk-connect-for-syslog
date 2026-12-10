@@ -1,22 +1,24 @@
 from dataclasses import dataclass
 from logging import getLogger
-from os.path import expandvars
+import os
 from pathlib import Path
 
 import yaml
 
 logger = getLogger(__name__)
 
+CONFIG_DIR = Path(os.environ.get("SC4S_ETC") or "/etc/syslog-ng")
+
 
 @dataclass
 class Config:
     addons: list[str]
-    addons_path: Path = Path(expandvars("${SC4S_ETC}/addons"))
-    syslog_path: Path = Path(expandvars("${SC4S_ETC}/syslog-ng.conf.jinja"))
+    addons_path: Path = CONFIG_DIR / "addons"
+    syslog_path: Path = CONFIG_DIR / "syslog-ng.conf.jinja"
 
 
-def load_addons_config(config_path: Path) -> Config:
-    with open(config_path, "r") as file_stream:
+def load_addons_config() -> Config:
+    with open(CONFIG_DIR / "config.yaml", "r") as file_stream:
         try:
             raw_config = yaml.safe_load(file_stream)
             return Config(**raw_config)

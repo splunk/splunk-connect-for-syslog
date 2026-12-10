@@ -13,6 +13,20 @@ import utils
 HELPER = Path(utils.__file__).with_name("env_file_parser.py")
 
 
+def parser_cli(path):
+    """Run the real CLI against a fixture without writing to /opt/sc4s."""
+    script = path.with_name("env_file_parser_cli.py")
+    script.write_text(
+        "import sys\n"
+        "from pathlib import Path\n"
+        f"sys.path.insert(0, {str(HELPER.parent)!r})\n"
+        "import env_file_parser\n"
+        f"env_file_parser.ENV_FILE = Path({str(path)!r})\n"
+        "raise SystemExit(env_file_parser.main())\n"
+    )
+    return script
+
+
 def run_loader(path, keys, prelude="", initialize=True):
     """Run the actual replacement for sourcing, without starting SC4S."""
     entrypoint = HELPER.with_name("entrypoint.sh").read_text()
@@ -30,7 +44,7 @@ def run_loader(path, keys, prelude="", initialize=True):
     block = (
         (initial + entrypoint[start:end])
         .replace("/opt/sc4s/env_file", str(path))
-        .replace("/env_file_parser.py", str(HELPER))
+        .replace("/env_file_parser.py", str(parser_cli(path)))
         .replace("/tmp/sc4s_", str(path.parent / "sc4s_"))
     )
     script = path.parent / "load.sh"
@@ -87,11 +101,22 @@ def test_comments_crlf_duplicates_and_tracking_keys(tmp_path):
         "Z": "last  ",
     }
     result = subprocess.run(
-        [sys.executable, str(HELPER), str(path), "--keys"],
+        [sys.executable, str(parser_cli(path)), "--keys"],
         capture_output=True,
         check=True,
     )
     assert result.stdout == b"A\nZ\n"
+
+
+def test_cli_rejects_positional_path(tmp_path):
+    path = tmp_path / "other_env_file"
+    path.write_text("OTHER=value\n")
+    result = subprocess.run(
+        [sys.executable, str(HELPER), str(path)], capture_output=True
+    )
+    assert result.returncode == 2
+    assert result.stdout == b""
+    assert b"unrecognized arguments" in result.stderr
 
 
 @pytest.mark.parametrize(
@@ -110,16 +135,15 @@ def test_comments_crlf_duplicates_and_tracking_keys(tmp_path):
 def test_invalid_file_emits_no_assignments_or_secrets(tmp_path, invalid, monkeypatch):
     path = tmp_path / "env_file"
     path.write_bytes(b"VALID=value\n" + invalid + b"\n")
-    result = subprocess.run(
-        [sys.executable, str(HELPER), str(path)], capture_output=True
-    )
+    command = [sys.executable, str(parser_cli(path))]
+    result = subprocess.run(command, capture_output=True)
     assert result.returncode != 0
     assert result.stdout == b""
     assert b":2:" in result.stderr
     assert b"test-secret-value" not in result.stderr
     assert run_loader(path, ["VALID"]) == {"VALID": "value"}
     startup = subprocess.run(
-        [sys.executable, str(HELPER), str(path), "--skip-invalid"],
+        [*command, "--skip-invalid"],
         capture_output=True,
         check=True,
     )
