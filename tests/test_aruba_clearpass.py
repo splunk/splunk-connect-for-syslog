@@ -154,3 +154,40 @@ def test_aruba_clearpass_rfc5424(
     record_property("message", message)
 
     assert result_count == 1
+
+
+headerless_test_data = [
+    "{{ aruba_time }} {{ host }} CPPM_Proc_Stats 174724 1 0 id=180816,process_id=21,cpu_usage=0,res_mem_usage=4796, virt_mem_usage=479392,timestamp=2026-11-05 09:52:07.418784+10:30,probe_id={{ probe_id }}",
+]
+
+
+@pytest.mark.addons("aruba")
+@pytest.mark.parametrize("event", headerless_test_data)
+def test_aruba_clearpass_headerless_standard(
+    record_property, setup_splunk, setup_sc4s, get_host_key, event
+):
+    host = "aruba-cp-" + get_host_key
+    probe_id = shortuuid.ShortUUID().random(length=12)
+
+    dt = datetime.datetime.now(datetime.timezone.utc)
+    aruba_time = dt.strftime("%Y-%m-%d %H:%M:%S,%f")[:-3]
+
+    mt = env.from_string(event + "\n")
+    message = mt.render(
+            aruba_time=aruba_time, host=host, probe_id=probe_id
+        )
+    sendsingle(message, setup_sc4s[0], setup_sc4s[1][514])
+
+    st = env.from_string(
+        'search earliest=-24h index=netops host="{{ host }}" '
+        'sourcetype="aruba:clearpass" "probe_id={{ probe_id }}" '
+        '"{{ aruba_time }} {{ host }} CPPM_Proc_Stats"'
+    )
+    search = st.render(host=host, probe_id=probe_id, aruba_time=aruba_time)
+    result_count, _ = splunk_single(setup_splunk, search)
+
+    record_property("host", host)
+    record_property("resultCount", result_count)
+    record_property("message", message)
+
+    assert result_count == 1
