@@ -23,7 +23,7 @@ try:
     )
 except ValueError:
     vmware_groupmsg_max_lines = default_vmware_groupmsg_max_lines
-if not 1 <= vmware_groupmsg_max_lines <= 2**31 - 1:
+if not 0 <= vmware_groupmsg_max_lines <= 2**31 - 1:
     vmware_groupmsg_max_lines = default_vmware_groupmsg_max_lines
 
 msg = tm.render(

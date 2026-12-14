@@ -409,7 +409,9 @@ def test_disk_buffer_custom_directory():
 
 
 @pytest.mark.features("vmware_grouping")
-@pytest.mark.parametrize("configured_limit, expected_limit", [(None, 32), ("5", 5)])
+@pytest.mark.parametrize(
+    "configured_limit, expected_limit", [(None, 32), ("0", 0), ("5", 5), ("-1", 32)]
+)
 def test_vmware_grouping_max_lines_config_generation(configured_limit, expected_limit):
     plugin_path = (
         Path(__file__).resolve().parents[2]

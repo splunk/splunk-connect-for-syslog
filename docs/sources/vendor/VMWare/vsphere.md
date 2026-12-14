@@ -56,7 +56,9 @@ SC4S will normalize the structure of vmware events from multiple incorrectly for
 | SC4S_LISTEN_VMWARE_VSPHERE_UDP_PORT      | empty string      | Enable a UDP port for this specific vendor product using a comma-separated list of port numbers |
 | SC4S_LISTEN_VMWARE_VSPHERE_TLS_PORT      | empty string      | Enable a TLS port for this specific vendor product using a comma-separated list of port numbers |
 | SC4S_SOURCE_VMWARE_VSPHERE_GROUPMSG      | empty string      | Set to `yes` to combine known split events. A group closes after a parser-specific grouping timeout, a recognized terminator, or the configured part limit. |
-| SC4S_SOURCE_VMWARE_VSPHERE_GROUPMSG_MAX_LINES | 32 | Maximum number of incoming lines in each group when message grouping is enabled. Longer events are emitted in multiple groups. Default is 32. |
+| SC4S_SOURCE_VMWARE_VSPHERE_GROUPMSG_MAX_LINES | 32 | Maximum number of incoming lines in each group when message grouping is enabled. Longer events are emitted in multiple groups. Set to `0` to disable the line limit. |
+
+With `SC4S_SOURCE_VMWARE_VSPHERE_GROUPMSG=yes` and `SC4S_SOURCE_VMWARE_VSPHERE_GROUPMSG_MAX_LINES=0`, groups still close on a recognized terminator or the parser's timeout. A continuous stream of fragments without a recognized terminator can keep a group open and exhaust memory. Use a positive limit if you need to bound the number of lines buffered per group.
 
 ### Verification
 
