@@ -1598,8 +1598,8 @@ dev = ["ruff", "shtab"]
 [package.source]
 type = "git"
 url = "https://github.com/squidfunk/mike.git"
-reference = "2d4ad799442f4592db8ad53b179bfb33db8c69ac"
-resolved_reference = "2d4ad799442f4592db8ad53b179bfb33db8c69ac"
+reference = "e9dd7df82f877eaadc2ee07047da36c45f6772ea"
+resolved_reference = "e9dd7df82f877eaadc2ee07047da36c45f6772ea"
 
 [[package]]
 name = "mypy-extensions"
@@ -3349,4 +3349,4 @@ type = ["pytest-mypy (>=1.0.1) ; platform_python_implementation != \"PyPy\""]
 [metadata]
 lock-version = "2.1"
 python-versions = ">3.11.0,<4.0"
-content-hash = "7c5f8e9351f42d1e53fa817762950ecf2c369596755863e052522a653343166b"
+content-hash = "23aa576862b221bea7b6bebc2ecfdd3c5fd99469a4cca3cc5d99606aa9157e42"
