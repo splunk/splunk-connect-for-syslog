@@ -23,6 +23,7 @@ def main() -> int:
     if ctx:
         ctx.check_hostname = False
         ctx.load_verify_locations(cafile=os.environ[tls.TLS_CERT_ENV])
+        ctx.minimum_version = ssl.TLSVersion.TLSv1_2
     try:
         with urllib.request.urlopen(url, timeout=_TIMEOUT_SEC, context=ctx) as resp:
             return 0 if resp.status == 200 else 1
