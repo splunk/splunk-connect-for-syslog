@@ -8757,10 +8757,16 @@ SC4S will normalize the structure of vmware events from multiple incorrectly for
 <tr>
 <td>SC4S_SOURCE_VMWARE_VSPHERE_GROUPMSG</td>
 <td>empty string</td>
-<td>empty/yes groups known instances of improperly split events set &ldquo;yes&rdquo; to return to enable</td>
+<td>Set to <code>yes</code> to combine known split events. A group closes after a parser-specific grouping timeout, a recognized terminator, or the configured part limit.</td>
+</tr>
+<tr>
+<td>SC4S_SOURCE_VMWARE_VSPHERE_GROUPMSG_MAX_LINES</td>
+<td>32</td>
+<td>Maximum number of incoming lines in each group when message grouping is enabled. Longer events are emitted in multiple groups. Set to <code>0</code> to disable the line limit.</td>
 </tr>
 </tbody>
 </table>
+<p>With <code>SC4S_SOURCE_VMWARE_VSPHERE_GROUPMSG=yes</code> and <code>SC4S_SOURCE_VMWARE_VSPHERE_GROUPMSG_MAX_LINES=0</code>, groups still close on a recognized terminator or the parser&rsquo;s timeout. A continuous stream of fragments without a recognized terminator can keep a group open and exhaust memory. Use a positive limit if you need to bound the number of lines buffered per group.</p>
 <h3 id="verification">Verification<a class="headerlink" href="#verification" title="Permanent link">&para;</a></h3>
 <p>An active proxy will generate frequent events. Use the following search to validate events are present per source device</p>
 <div class="highlight"><pre><span></span><code>index=&lt;asconfigured&gt; sourcetype="vmware:vsphere:*" | stats count by host
