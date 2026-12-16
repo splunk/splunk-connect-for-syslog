@@ -17,9 +17,9 @@ HOST_CSV = CONTEXT_DIR / "host.csv"
 SPLUNK_METADATA_FIELDS = {"index", "source", "sourcetype", "host", "sc4s_template"}
 
 COMPLIANCE_FIELD_RE = re.compile(
-    r"^(\.splunk\.(index|source|sourcetype)|fields\.[a-zA-Z0-9_]+)$"
+    r"^(\.splunk\.(index|source|sourcetype)|fields\.\w+)$", re.ASCII
 )
 
 FILTER_BLOCK_RE = re.compile(
-    r"filter\s+([a-zA-Z][a-zA-Z0-9_]*)\s*\{[^}]*\}\s*;", re.DOTALL
+    r"filter\s+([a-zA-Z](?a:\w*))\s*\{[^}]*\}\s*;", re.DOTALL
 )
