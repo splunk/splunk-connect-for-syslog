@@ -39,7 +39,7 @@ scapy = "^2.7.0"
 # Zensical (successor to Material for MkDocs) is the docs generator.
 zensical = ">=0.0.57"
 # Versioning uses the Material team's mike fork.
-mike = {git = "https://github.com/squidfunk/mike.git", rev = "e9dd7df82f877eaadc2ee07047da36c45f6772ea"}
+mike = {git = "https://github.com/squidfunk/mike.git", rev = "c6935e99fd13a3a4e752393febf08f69940e337c"}
 pre-commit = "^4.0.0"
 typing-extensions = "*"
 black = "^26.3.1"
