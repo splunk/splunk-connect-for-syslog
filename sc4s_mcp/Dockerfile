@@ -1,4 +1,4 @@
-FROM python:3.14-alpine3.24 AS builder
+FROM python:3.15-alpine3.24@sha256:8dd93c7c85ffa0a934cdbc771f47a0ed90866abb0a0a06ecc3a158764db1d9f1 AS builder
 
 WORKDIR /app
 
@@ -9,7 +9,7 @@ RUN pip install --no-cache-dir --only-binary :all: poetry==2.4.1 && \
 COPY sc4s_mcp/pyproject.toml sc4s_mcp/poetry.lock* ./
 RUN POETRY_INSTALLER_ONLY_BINARY=:all: poetry install --no-interaction --no-ansi --only main
 
-FROM python:3.14-alpine3.24
+FROM python:3.15-alpine3.24@sha256:8dd93c7c85ffa0a934cdbc771f47a0ed90866abb0a0a06ecc3a158764db1d9f1
 
 ARG VERSION
 
