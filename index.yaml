@@ -2,6 +2,16 @@ apiVersion: v1
 entries:
   splunk-connect-for-syslog:
   - apiVersion: v2
+    appVersion: 3.51.0
+    created: "2026-12-21T17:08:45.057150868Z"
+    description: Deploy Splunk Connect for Syslog
+    digest: 6d2edf32f001292a621107b9ea337d51577531a74cb92abb53861d63c9d2b0c8
+    name: splunk-connect-for-syslog
+    type: application
+    urls:
+    - https://github.com/splunk/splunk-connect-for-syslog/releases/download/v3.51.0/splunk-connect-for-syslog-3.51.0.tgz
+    version: 3.51.0
+  - apiVersion: v2
     appVersion: 3.50.1
     created: "2026-12-16T09:00:32.824766192Z"
     description: Deploy Splunk Connect for Syslog
@@ -1631,4 +1641,4 @@ entries:
     urls:
     - https://github.com/splunk/splunk-connect-for-syslog/releases/download/v1.88.0-develop.13/splunk-connect-for-syslog-1.88.0-develop.13.tgz
     version: 1.88.0-develop.13
-generated: "2026-12-16T09:00:32.82398308Z"
+generated: "2026-12-21T17:08:45.056616466Z"
