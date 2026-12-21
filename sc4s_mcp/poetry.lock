@@ -72,14 +72,14 @@ files = [
 
 [[package]]
 name = "authlib"
-version = "1.9.11"
+version = "1.9.12"
 description = "The ultimate Python library in building OAuth and OpenID Connect servers and clients."
 optional = false
 python-versions = ">=3.10"
 groups = ["main"]
 files = [
-    {file = "authlib-1.9.11-py2.py3-none-any.whl", hash = "sha256:d1948a155562ffe4090ff68f3475d1708f141fc3774ae7d45ccfb3fdaa8fa5b0"},
-    {file = "authlib-1.9.11.tar.gz", hash = "sha256:be5949a75d1b6c561098f2d4c79bba58ccfd162efdf94848331378c75de99636"},
+    {file = "authlib-1.9.12-py2.py3-none-any.whl", hash = "sha256:a280b16ca395aedf037c8e0137349f2302369a8f0b07b66cf184c9b10f7108e0"},
+    {file = "authlib-1.9.12.tar.gz", hash = "sha256:b963a6dec9d0412ec1566432083d2772c7b06e6fc617192043381a031386b44e"},
 ]
 
 [package.dependencies]
@@ -399,7 +399,7 @@ files = [
 
 [package.dependencies]
 cffi = [
-    {version = ">=2.0.0", markers = "python_full_version < \"3.15.0\" and platform_python_implementation != \"PyPy\""},
+    {version = ">=2.0.0", markers = "platform_python_implementation != \"PyPy\""},
     {version = ">=2.1.1", markers = "python_full_version >= \"3.15.0\" and platform_python_implementation != \"PyPy\""},
 ]
 
@@ -503,14 +503,14 @@ test = ["pytest (>=6)"]
 
 [[package]]
 name = "fastapi"
-version = "0.168.1"
+version = "0.168.3"
 description = "FastAPI framework, high performance, easy to learn, fast to code, ready for production"
 optional = false
 python-versions = ">=3.11"
 groups = ["main"]
 files = [
-    {file = "fastapi-0.168.1-py3-none-any.whl", hash = "sha256:8d1c9698383b146ec270dbe27d117371d899e0976f703e2b4c404eadc0308e3e"},
-    {file = "fastapi-0.168.1.tar.gz", hash = "sha256:d1fb01eb0cd91bb28f9363dd7b5f836e51d38df9d03361fe936d968354cb3d28"},
+    {file = "fastapi-0.168.3-py3-none-any.whl", hash = "sha256:8e53f25ff06f116f30b2478938bce798b8456b2c0ae0d3ef91939ae423226fcb"},
+    {file = "fastapi-0.168.3.tar.gz", hash = "sha256:cf94ae7ed632d1aefcd67c57367eef87550e553be913298775648f731fcc6c02"},
 ]
 
 [package.dependencies]
@@ -891,26 +891,32 @@ testing = ["flit_core (>=3.4,<5)", "pytest", "pytest-regressions", "pytest-timeo
 
 [[package]]
 name = "mcp"
-version = "2.3.0"
+version = "2.4.0"
 description = "Model Context Protocol SDK"
 optional = false
-python-versions = ">=3.10"
+python-versions = ">=3.11"
 groups = ["main"]
 files = [
-    {file = "mcp-2.3.0-py3-none-any.whl", hash = "sha256:dd0c44c089d16453e8ae31a3877a0054d7a2314caaa81f5e0541b9b1734b2377"},
-    {file = "mcp-2.3.0.tar.gz", hash = "sha256:8b147a50441cf059dc88c684e0aeed3687f0aa0f39c6cde7b90330effd2b34d8"},
+    {file = "mcp-2.4.0-py3-none-any.whl", hash = "sha256:17eaeb940d1f8e379b9fd18af621f33cfcafc6928a17b28bfe51285c58565875"},
+    {file = "mcp-2.4.0.tar.gz", hash = "sha256:d34b032a711ba9228d8e313bdb5d3c47faaeee5e8af0a837e232e6aeb8e126bf"},
 ]
 
 [package.dependencies]
 anyio = {version = ">=4.10", markers = "python_version >= \"3.14\""}
 httpx2 = ">=2.10.0"
 jsonschema = ">=4.20.0"
-mcp-types = "2.3.0"
+mcp-types = "2.4.0"
 opentelemetry-api = ">=1.28.0"
-pydantic = ">=2.12.0"
+pydantic = [
+    {version = ">=2.12.0", markers = "python_version < \"3.15\""},
+    {version = ">=2.14.0", markers = "python_version >= \"3.15\""},
+]
 pyjwt = {version = ">=2.10.1", extras = ["crypto"]}
 python-multipart = ">=0.0.9"
-pywin32 = {version = ">=311", markers = "sys_platform == \"win32\""}
+pywin32 = [
+    {version = ">=311", markers = "sys_platform == \"win32\" and python_version < \"3.15\""},
+    {version = ">=312", markers = "sys_platform == \"win32\" and python_version >= \"3.15\""},
+]
 sse-starlette = ">=3.0.0"
 starlette = {version = ">=0.48.0", markers = "python_version >= \"3.14\""}
 typing-extensions = ">=4.13.0"
@@ -920,21 +926,25 @@ uvicorn = {version = ">=0.31.1", markers = "sys_platform != \"emscripten\""}
 [package.extras]
 cli = ["python-dotenv (>=1.0.0)", "typer (>=0.16.0)"]
 rich = ["rich (>=13.9.4)"]
+skills = ["pyyaml (>=6.0.2)"]
 
 [[package]]
 name = "mcp-types"
-version = "2.3.0"
+version = "2.4.0"
 description = "Model Context Protocol wire types"
 optional = false
-python-versions = ">=3.10"
+python-versions = ">=3.11"
 groups = ["main"]
 files = [
-    {file = "mcp_types-2.3.0-py3-none-any.whl", hash = "sha256:968efdbdaedfab06adae40d378a34395f1090c5921d4be3c9cde283aaf76d91d"},
-    {file = "mcp_types-2.3.0.tar.gz", hash = "sha256:d1e46549edb35ee19a94940fcee6d1addd7e589ab7ea92dda83f5d84781fc362"},
+    {file = "mcp_types-2.4.0-py3-none-any.whl", hash = "sha256:d1506a9032d6f94fb3b7adaf00cd63315e7c73e7c19a43bbb1f22634daf48c7d"},
+    {file = "mcp_types-2.4.0.tar.gz", hash = "sha256:e4894e2cdea74d676929e7a79d18f48651d4d550be9ef2a4f56287493f8aad53"},
 ]
 
 [package.dependencies]
-pydantic = ">=2.12.0"
+pydantic = [
+    {version = ">=2.12.0", markers = "python_version < \"3.15\""},
+    {version = ">=2.14.0", markers = "python_version >= \"3.15\""},
+]
 typing-extensions = ">=4.13.0"
 
 [[package]]
@@ -1372,14 +1382,14 @@ cli = ["click (>=5.0)"]
 
 [[package]]
 name = "python-multipart"
-version = "0.0.34"
+version = "0.0.37"
 description = "A streaming multipart parser for Python"
 optional = false
 python-versions = ">=3.11"
 groups = ["main"]
 files = [
-    {file = "python_multipart-0.0.34-py3-none-any.whl", hash = "sha256:ebacd224bd686eee2f9aa1066a657affe07435a185834e05e5235e2e59173e91"},
-    {file = "python_multipart-0.0.34.tar.gz", hash = "sha256:b998ae90ca6e1e363261ce2e0e230281b8af53867b757970abd69ee9edcd843a"},
+    {file = "python_multipart-0.0.37-py3-none-any.whl", hash = "sha256:d5b93904aa435d764f9fe8136daf870671aeaba51655be8c1112131bfe8369cd"},
+    {file = "python_multipart-0.0.37.tar.gz", hash = "sha256:fb853e2f2e160cd6139a296c638bb656ab78c5fd37ae07b73e50801b7d936808"},
 ]
 
 [[package]]
@@ -1718,14 +1728,14 @@ uvicorn = ["uvicorn (>=0.34.0)"]
 
 [[package]]
 name = "starlette"
-version = "1.10.0"
+version = "1.11.2"
 description = "The little ASGI library that shines."
 optional = false
 python-versions = ">=3.11"
 groups = ["main"]
 files = [
-    {file = "starlette-1.10.0-py3-none-any.whl", hash = "sha256:478c0ab3b4ced6e82719849c118fa406f0278a3499c1a898cd15cd31bdc38ce4"},
-    {file = "starlette-1.10.0.tar.gz", hash = "sha256:b8399098d4c1e3522734f7235dc79b1fc967f96cf139c81e0fa30479e0685f9b"},
+    {file = "starlette-1.11.2-py3-none-any.whl", hash = "sha256:90b90d0111f9dee1411d613b4a57efb31e6cd8c3f506efddd5f7b15dd32e1aa1"},
+    {file = "starlette-1.11.2.tar.gz", hash = "sha256:1b1fea89bb142be4c71d5f5570ad4f113a418c5909c5bb351a69a041a4cd89dc"},
 ]
 
 [package.dependencies]
