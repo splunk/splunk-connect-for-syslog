@@ -8,6 +8,7 @@ Use existing evidence. Include only the relevant symptom, SC4S release if known,
 SC4S issue: <symptom and affected scope; ongoing or mitigated>
 Evidence: <time, exact collector error/counter trend; release if known>
 Checked/changed: <relevant actions and results; job status if applicable>
+Reproduction: <concise steps, only if reproducible and useful>
 Boundary: <SC4S component or external owner; uncertainty if unresolved>
 Requested help: <specific next action/decision>
 ```
