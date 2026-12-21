@@ -32,6 +32,8 @@
 ## Source Setup and Configuration
 
 * Follow vendor configuration steps per Product Manual above.
+* For legacy NetScaler ADC syslog, SC4S detects [`-dateFormat YYYYMMDD`](https://developer-docs.netscaler.com/us/en/adc-command-reference-int/current-release/audit-syslogaction.html) (`yyyy/mm/dd`) automatically.
+  The `SC4S_IGNORE_MMDD_LEGACY_CITRIX_NETSCALER` setting applies to dates with the year at the end.
 
 ## Options
 

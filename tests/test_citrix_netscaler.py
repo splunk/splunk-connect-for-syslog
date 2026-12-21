@@ -5,6 +5,7 @@
 # https://opensource.org/licenses/BSD-2-Clause
 import datetime
 import os
+import socket
 from unittest.mock import patch
 
 import shortuuid
@@ -137,6 +138,61 @@ def test_citrix_netscaler_new_date_format(
     record_property("message", message)
 
     assert result_count == 1
+
+
+# NetScaler ADC legacy audit syslog with -dateFormat YYYYMMDD.
+@pytest.mark.addons("citrix")
+@pytest.mark.parametrize(
+    ("timezone_suffix", "event", "sourcetype"),
+    [
+        pytest.param(
+            " GMT",
+            "0-PPE-3 : default TCP CONN_TERMINATE 1234567 0 : "
+            "Source 192.0.2.10:50708 - Destination 198.51.100.20:443",
+            "citrix:netscaler:syslog",
+            id="conn-terminate-gmt",
+        ),
+        pytest.param(
+            " GMT",
+            "0-PPE-1 : default TCP CONN_DELINK 7654321 0 : "
+            "Source 192.0.2.11:63607 - Vserver 198.51.100.21:443",
+            "citrix:netscaler:syslog",
+            id="conn-delink-gmt",
+        ),
+        pytest.param(
+            "",
+            "0-PPE-0 : default APPFW APPFW_STARTURL 5687021 0 : "
+            "192.0.2.12 392811-PPE0 - test_profile Disallow Illegal URL",
+            "citrix:netscaler:appfw",
+            id="appfw-without-zone",
+        ),
+    ],
+)
+def test_citrix_netscaler_year_first(
+    record_property, setup_splunk, setup_sc4s, timezone_suffix, event, sourcetype
+):
+    host = f"test-netscaler-{shortuuid.ShortUUID().random(length=10).lower()}"
+    # Keep the event within the search window and distinguish it from receive time.
+    event_time = datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(
+        minutes=2
+    )
+    epoch = int(event_time.timestamp())
+    message = f"<134> {event_time:%Y/%m/%d:%H:%M:%S}{timezone_suffix} {host} {event}"
+
+    with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as sock:
+        sock.sendto(message.encode(), (setup_sc4s[0], setup_sc4s[1][514]))
+
+    search = (
+        f'search _time={epoch} index=netfw host={host} sourcetype="{sourcetype}" '
+        'sc4s_vendor::citrix sc4s_product::netscaler'
+    )
+    result_count, _ = splunk_single(setup_splunk, search)
+
+    record_property("host", host)
+    record_property("message", message)
+    record_property("resultCount", result_count)
+    assert result_count == 1
+
 
 # [289]: AAA Message : In receive_ldap_user_search_event: ldap_first_entry returned null, user ssgconfig not found
 @pytest.mark.addons("citrix")
