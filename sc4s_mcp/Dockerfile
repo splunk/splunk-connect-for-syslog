@@ -13,7 +13,7 @@ FROM python:3.14-alpine3.24
 
 ARG VERSION
 
-# Require the Alpine fixes for BusyBox, OpenSSL, and zlib.
+# Require the Alpine fixes for BusyBox, OpenSSL, SQLite, and zlib.
 # Runtime package installation is unnecessary; pip bundles vulnerable libraries.
 RUN apk add --no-cache --upgrade \
     bash \
@@ -21,6 +21,7 @@ RUN apk add --no-cache --upgrade \
     ca-certificates \
     'libcrypto3>=3.5.10-r0' \
     'libssl3>=3.5.10-r0' \
+    'sqlite-libs>=3.54.1-r1' \
     'ssl_client>=1.37.0-r32' \
     'zlib>=1.3.2-r1' && \
     python -m pip uninstall --yes pip && \
