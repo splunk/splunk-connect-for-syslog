@@ -19,9 +19,12 @@
 ARG SYSLOGNG_VERSION=4.31.0@sha256:950c746f66aca975a71f72873f9e2ab148a5090644c48733782ad01932bdc718
 FROM ghcr.io/axoflow/axosyslog:${SYSLOGNG_VERSION}
 
+# Require Alpine security fixes for BusyBox and SQLite inherited from the base image.
 RUN apk add -U --upgrade --no-cache \
     bash \
     build-base \
+    'busybox>=1.37.0-r35' \
+    'busybox-binsh>=1.37.0-r35' \
     ca-certificates \
     cargo \
     curl \
@@ -44,6 +47,8 @@ RUN apk add -U --upgrade --no-cache \
     python3-dev \
     shadow \
     socat \
+    'sqlite-libs>=3.54.1-r1' \
+    'ssl_client>=1.37.0-r35' \
     tzdata \
     wget \
     xz-libs \
