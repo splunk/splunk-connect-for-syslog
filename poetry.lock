@@ -1579,7 +1579,7 @@ files = [
 
 [[package]]
 name = "mike"
-version = "2.2.0+zensical.0.1.0"
+version = "2.2.0+zensical.0.1.2"
 description = "Manage multiple versions of your Zensical-powered documentation"
 optional = false
 python-versions = ">=3.10"
@@ -1599,8 +1599,8 @@ dev = ["ruff", "shtab"]
 [package.source]
 type = "git"
 url = "https://github.com/squidfunk/mike.git"
-reference = "e9dd7df82f877eaadc2ee07047da36c45f6772ea"
-resolved_reference = "e9dd7df82f877eaadc2ee07047da36c45f6772ea"
+reference = "c6935e99fd13a3a4e752393febf08f69940e337c"
+resolved_reference = "c6935e99fd13a3a4e752393febf08f69940e337c"
 
 [[package]]
 name = "mypy-extensions"
@@ -3350,4 +3350,4 @@ type = ["pytest-mypy (>=1.0.1) ; platform_python_implementation != \"PyPy\""]
 [metadata]
 lock-version = "2.1"
 python-versions = ">3.11.0,<4.0"
-content-hash = "3449203b2de9be8dd41c645a22e535c17fa36e380c966dba756871ae95795bcd"
+content-hash = "454589484dd7d2f387e31b4980e3418c9aef1a790e8b7376e370c3f8ebb4563a"
