@@ -24,6 +24,15 @@ sudo "$RUNTIME" logs --since 15m --timestamps --tail 100 "$CONTAINER"
 
 Use the failure/startup window instead of `15m` when needed. Return the state and first relevant error with nearby lines. Look for syntax errors, port conflicts, OOM, and `SC4S_ENV_CHECK_HEC`. The startup markers record SC4S's HEC/index checks at startup, not current delivery.
 
+If the container logs do not contain enough detail to explain a startup or configuration error, inspect the internal SC4S startup/error logs:
+
+```bash
+sudo "$RUNTIME" exec "$CONTAINER" tail -n 200 /var/lib/syslog-ng/log/syslog-ng.out
+sudo "$RUNTIME" exec "$CONTAINER" tail -n 200 /var/lib/syslog-ng/log/syslog-ng.err
+```
+
+These files may be empty; container stdout/stderr is the usual first source.
+
 ## Systemd status and logs
 
 Use when systemd owns SC4S or its automatically removed container is gone:
