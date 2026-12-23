@@ -892,21 +892,21 @@ testing = ["flit_core (>=3.4,<5)", "pytest", "pytest-regressions", "pytest-timeo
 
 [[package]]
 name = "mcp"
-version = "2.4.0"
+version = "2.4.1"
 description = "Model Context Protocol SDK"
 optional = false
 python-versions = ">=3.11"
 groups = ["main"]
 files = [
-    {file = "mcp-2.4.0-py3-none-any.whl", hash = "sha256:17eaeb940d1f8e379b9fd18af621f33cfcafc6928a17b28bfe51285c58565875"},
-    {file = "mcp-2.4.0.tar.gz", hash = "sha256:d34b032a711ba9228d8e313bdb5d3c47faaeee5e8af0a837e232e6aeb8e126bf"},
+    {file = "mcp-2.4.1-py3-none-any.whl", hash = "sha256:172d0b4eca9ec477363d66482792d4f94fffed40d63983403bf4ed9d179f0681"},
+    {file = "mcp-2.4.1.tar.gz", hash = "sha256:9617ceb4193b1f6600c38749a71a5ec707fbc1201f8ae5bff2d951252eb5030d"},
 ]
 
 [package.dependencies]
 anyio = {version = ">=4.10", markers = "python_version >= \"3.14\""}
 httpx2 = ">=2.10.0"
 jsonschema = ">=4.20.0"
-mcp-types = "2.4.0"
+mcp-types = "2.4.1"
 opentelemetry-api = ">=1.28.0"
 pydantic = [
     {version = ">=2.12.0", markers = "python_version < \"3.15\""},
@@ -931,14 +931,14 @@ skills = ["pyyaml (>=6.0.2)"]
 
 [[package]]
 name = "mcp-types"
-version = "2.4.0"
+version = "2.4.1"
 description = "Model Context Protocol wire types"
 optional = false
 python-versions = ">=3.11"
 groups = ["main"]
 files = [
-    {file = "mcp_types-2.4.0-py3-none-any.whl", hash = "sha256:d1506a9032d6f94fb3b7adaf00cd63315e7c73e7c19a43bbb1f22634daf48c7d"},
-    {file = "mcp_types-2.4.0.tar.gz", hash = "sha256:e4894e2cdea74d676929e7a79d18f48651d4d550be9ef2a4f56287493f8aad53"},
+    {file = "mcp_types-2.4.1-py3-none-any.whl", hash = "sha256:7de6ba58ee5448a5609e7b78781c84bea90d6dbf624eaee0f62ff1adc8be8f3a"},
+    {file = "mcp_types-2.4.1.tar.gz", hash = "sha256:330e190ecf6bf41386cf101fd275545f68479887c2c44d622658d749b367295a"},
 ]
 
 [package.dependencies]
