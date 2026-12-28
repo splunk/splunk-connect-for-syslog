@@ -86,7 +86,7 @@ jobs:
             type=ref,event=tag
       - name: matrix
         id: matrix
-        uses: splunk/addonfactory-test-matrix-action@8c21e6b95b8bf24c6a33330b63ebde8b710daa59 # v3.3.9
+        uses: splunk/addonfactory-test-matrix-action@55d4f1ea1e2fa275468412351a53df0ed983edb8 # v3.3.10
 
   security-fossa-scan:
     continue-on-error: true
