@@ -797,40 +797,40 @@ testing = ["hatch", "pre-commit", "pytest", "tox"]
 
 [[package]]
 name = "fastmcp"
-version = "4.2.11"
+version = "4.2.12"
 description = "The fast, Pythonic way to build MCP servers and clients."
 optional = false
 python-versions = ">=3.11"
 groups = ["dev"]
 files = [
-    {file = "fastmcp-4.2.11-py3-none-any.whl", hash = "sha256:e27edb678f0c30f586ba97f504e84bbb4726e2ca0e20ae5f75e82579e17f7a3f"},
-    {file = "fastmcp-4.2.11.tar.gz", hash = "sha256:85f89f73cc5fd942c7f7eb5f36716fc4addbe20d740c1e23886453eff46ec0b9"},
+    {file = "fastmcp-4.2.12-py3-none-any.whl", hash = "sha256:677b729a200c7fa68a3f5de3acd807dbbeec01c209706a291a72ef6747507de1"},
+    {file = "fastmcp-4.2.12.tar.gz", hash = "sha256:646a31f4aa9d26f6131ca9ed391db516dfd89816630906e9ffb77a1a33dd5b6e"},
 ]
 
 [package.dependencies]
-fastmcp-slim = {version = "4.2.11", extras = ["client", "server"]}
+fastmcp-slim = {version = "4.2.12", extras = ["client", "server"]}
 
 [package.extras]
-anthropic = ["fastmcp-slim[anthropic] (==4.2.11)"]
-apps = ["fastmcp-slim[apps] (==4.2.11)"]
-azure = ["fastmcp-slim[azure] (==4.2.11)"]
-code-mode = ["fastmcp-slim[code-mode] (==4.2.11)"]
-events = ["fastmcp-events (==4.2.11)"]
-gemini = ["fastmcp-slim[gemini] (==4.2.11)"]
-jev = ["fastmcp-slim[jev] (==4.2.11)"]
-openai = ["fastmcp-slim[openai] (==4.2.11)"]
-tasks = ["fastmcp-tasks (==4.2.11)"]
+anthropic = ["fastmcp-slim[anthropic] (==4.2.12)"]
+apps = ["fastmcp-slim[apps] (==4.2.12)"]
+azure = ["fastmcp-slim[azure] (==4.2.12)"]
+code-mode = ["fastmcp-slim[code-mode] (==4.2.12)"]
+events = ["fastmcp-events (==4.2.12)"]
+gemini = ["fastmcp-slim[gemini] (==4.2.12)"]
+jev = ["fastmcp-slim[jev] (==4.2.12)"]
+openai = ["fastmcp-slim[openai] (==4.2.12)"]
+tasks = ["fastmcp-tasks (==4.2.12)"]
 
 [[package]]
 name = "fastmcp-slim"
-version = "4.2.11"
+version = "4.2.12"
 description = "The dependency-slim FastMCP package."
 optional = false
 python-versions = ">=3.11"
 groups = ["dev"]
 files = [
-    {file = "fastmcp_slim-4.2.11-py3-none-any.whl", hash = "sha256:a7ca6d08c609a645ffb8931c37b4a5c7efbabdc8a965871f9ae3885c658e3649"},
-    {file = "fastmcp_slim-4.2.11.tar.gz", hash = "sha256:0fd9cd6a10602eafe78359dc35d07d22fd11f6238d9fe837d8adf77370ddbfb2"},
+    {file = "fastmcp_slim-4.2.12-py3-none-any.whl", hash = "sha256:9f76ccaa55ca779a5cd0e8f332f64965e5a57a5199810515248fd148779da006"},
+    {file = "fastmcp_slim-4.2.12.tar.gz", hash = "sha256:c48eb5a7c7805718cc502ec451cdcdf53b731dcc88ca830a8e32102d8d97f2f8"},
 ]
 
 [package.dependencies]
@@ -869,7 +869,7 @@ websockets = {version = ">=15.0.1", optional = true, markers = "extra == \"serve
 
 [package.extras]
 anthropic = ["anthropic (>=0.48.0,<2)", "certifi (>=2026.10.19)"]
-apps = ["prefab-ui (>=0.18.0)"]
+apps = ["prefab-ui (>=0.22.0)"]
 azure = ["azure-identity (>=1.16.0)", "certifi (>=2026.10.19)", "pyjwt (>=2.12.0)"]
 client = ["beartype (>=0.23.0rc2) ; python_version >= \"3.15\"", "email-validator (>=2.0.0)", "exceptiongroup (>=1.2.2)", "httpx2 (>=2.5.0)", "mcp (>=2.3.0,<3.0.0)", "opentelemetry-api (>=1.45.2)", "packaging (>=24.0)", "py-key-value-aio[filetree,memory] (>=0.4.6,<0.6.0)", "pyyaml (>=6.0,<7.0)", "starlette (>=1.0.1)", "truststore (>=0.10.5) ; sys_platform != \"emscripten\""]
 code-mode = ["pydantic-monty (>=1.1,<2)"]
