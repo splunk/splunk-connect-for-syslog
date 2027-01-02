@@ -3288,21 +3288,21 @@ email = ["email-validator (>=2.0)"]
 
 [[package]]
 name = "zensical"
-version = "0.1.7"
+version = "0.1.9"
 description = "A modern static site generator built by the creators of Material for MkDocs"
 optional = false
 python-versions = ">=3.11"
 groups = ["dev"]
 files = [
-    {file = "zensical-0.1.7-cp311-abi3-macosx_10_12_x86_64.whl", hash = "sha256:e032e4a67452f27d5c887351e2a2da1d7c707aeca295b4ca7b40ffb54a04e021"},
-    {file = "zensical-0.1.7-cp311-abi3-macosx_11_0_arm64.whl", hash = "sha256:d68619b930c22d90095cd3f4429c021a8876e394b5b126d4b541df08b2045946"},
-    {file = "zensical-0.1.7-cp311-abi3-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:f8179a46f1ff18db1425f517bfa579948d7c17adbc7a89440c597f5415eb329f"},
-    {file = "zensical-0.1.7-cp311-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:332bfc6915940a806b80c23082b6fadcecdbadcfc7b08d8f3626b07121969877"},
-    {file = "zensical-0.1.7-cp311-abi3-musllinux_1_2_aarch64.whl", hash = "sha256:e704a15e0f3fab16e6be32a9404b68ce644438dc55a31d52c99831676dca63eb"},
-    {file = "zensical-0.1.7-cp311-abi3-musllinux_1_2_x86_64.whl", hash = "sha256:eed260a2da1b5003e0b85c7bd059fbec260e603a3edee34e17fa577962204eea"},
-    {file = "zensical-0.1.7-cp311-abi3-win_amd64.whl", hash = "sha256:6eee791207b3fbd40c29b34d686bbc50745fea36a1f50bfdeeeb329a78c3317f"},
-    {file = "zensical-0.1.7-cp311-abi3-win_arm64.whl", hash = "sha256:b1ca9f80fba9b377ced03881b681a4528dd95e37f31935771959f152c8bcf99a"},
-    {file = "zensical-0.1.7.tar.gz", hash = "sha256:317ede866a0aeafb5b67fb5b2d97f086198ceabe3b3a20ce2cfa73e1c4d189a7"},
+    {file = "zensical-0.1.9-cp311-abi3-macosx_10_12_x86_64.whl", hash = "sha256:a040f5bb57bebbbeb69aceb1558559f2c694d7c28653f6b9568e083d7a86ce6d"},
+    {file = "zensical-0.1.9-cp311-abi3-macosx_11_0_arm64.whl", hash = "sha256:25585c1b93c8163a736fa69ef96fb25a1c1c73333949e7cc046822e56e643595"},
+    {file = "zensical-0.1.9-cp311-abi3-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:8864e23ff7ef0183d48d7ab65b69154fd8ddff30ac45e994113381202e93f6b5"},
+    {file = "zensical-0.1.9-cp311-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:ea82863a5de3021f69a8b15cb3178afde47fc2deb583958d52a85b9cb38c3938"},
+    {file = "zensical-0.1.9-cp311-abi3-musllinux_1_2_aarch64.whl", hash = "sha256:7f2415a9ce09e091b42e527b81c1f8780f6ee63975101666f53c841d15707e10"},
+    {file = "zensical-0.1.9-cp311-abi3-musllinux_1_2_x86_64.whl", hash = "sha256:92f9d31e6332650387f3d414e0b9e1ead652f3c963f3bbe824911e260f1f1169"},
+    {file = "zensical-0.1.9-cp311-abi3-win_amd64.whl", hash = "sha256:41d125c4434459648ba2d5ffe003b3dd32cc3b94991cd5d22fd28de4e969af44"},
+    {file = "zensical-0.1.9-cp311-abi3-win_arm64.whl", hash = "sha256:b581515b542e4bb6b323bb9374c12874874e9b1500e3f00698acb93806b20f41"},
+    {file = "zensical-0.1.9.tar.gz", hash = "sha256:406560d144a245400d291afb67b68b07340f8a054f4d63e674fb2318f4b82aef"},
 ]
 
 [package.dependencies]
@@ -3314,18 +3314,18 @@ pygments = ">=2.20"
 pymdown-extensions = ">=11.0"
 pyyaml = ">=6.0.2"
 tomli = ">=2.4.0"
-zensical-ui = "0.0.46"
+zensical-ui = "0.0.48"
 
 [[package]]
 name = "zensical-ui"
-version = "0.0.46"
+version = "0.0.48"
 description = "Templates and browser assets for Zensical"
 optional = false
 python-versions = ">=3.11"
 groups = ["dev"]
 files = [
-    {file = "zensical_ui-0.0.46-py3-none-any.whl", hash = "sha256:fcd32f439e61b19e4afcfc18ddc93824923dc1a7ee55257c6e29d21b8c08294d"},
-    {file = "zensical_ui-0.0.46.tar.gz", hash = "sha256:ba90f90210f3856fc6a82e82cab720cb285df26c22f395f9b9fd1a026fd4155d"},
+    {file = "zensical_ui-0.0.48-py3-none-any.whl", hash = "sha256:c9d79e89b6c3f80390664741c91c9b6b2eaf6d4693f43eb59bc6d474ed452daa"},
+    {file = "zensical_ui-0.0.48.tar.gz", hash = "sha256:d007f21806cbd2d0e4170a1c22034f7ef0091534d58efd74497fb8440879ceee"},
 ]
 
 [[package]]
